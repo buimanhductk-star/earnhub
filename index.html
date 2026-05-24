@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelance & Affiliate Hub - Kiếm Tiền Online</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        },
+                        secondary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        darkBg: '#0f172a',
+                        darkCard: '#1e293b',
+                        darkBorder: '#334155'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Custom Scrollbar Style -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .light ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .7; }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-darkBg dark:text-gray-200 min-h-screen font-sans transition-colors duration-200">
+    
+    <!-- Wrapper Layout -->
+    <div class="flex h-screen overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex flex-col w-64 bg-white border-r border-gray-200 dark:bg-darkCard dark:border-darkBorder transition-transform duration-300 transform -translate-x-full md:translate-x-0 md:static md:h-auto">
+            <!-- Sidebar Header -->
+            <div class="flex items-center justify-between h-16 px-6 border-b border-gray-200 dark:border-darkBorder">
+                <div class="flex items-center gap-2">
+                    <div class="bg-primary-500 text-white p-2 rounded-lg flex items-center justify-center shadow-lg shadow-primary-500/20">
+                        <i class="fa-solid fa-wallet text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent dark:from-primary-500 dark:to-secondary-500">EarnHub</h1>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Kiếm Tiền Thông Minh</p>
+                    </div>
+                </div>
+                <button id="close-sidebar-btn" class="p-1 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 md:hidden">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+                <button data-tab="dashboard" class="nav-item flex items-center w-full gap-3 px-4 py-3 text-sm font-semibold rounded-xl text-primary-600 bg-primary-50 dark:text-primary-500 dark:bg-primary-500/10 transition-all">
+                    <i class="fa-solid fa-chart-pie text-lg"></i>
+                    <span>Tổng Quan (Dashboard)</span>
+                </button>
+                
+                <button data-tab="freelance" class="nav-item flex items-center w-full gap-3 px-4 py-3 text-sm font-semibold rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800/50 transition-all">
+                    <i class="fa-solid fa-briefcase text-lg"></i>
+                    <span>Tìm Việc Freelance</span>
+                    <span class="ml-auto px-2 py-0.5 text-xs font-bold text-white bg-red-500 rounded-full animate-pulse-soft">Mới</span>
+                </button>
+
+                <button data-tab="affiliate" class="nav-item flex items-center w-full gap-3 px-4 py-3 text-sm font-semibold rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800/50 transition-all">
+                    <i class="fa-solid fa-share-nodes text-lg"></i>
+                    <span>Tiếp Thị Liên Kết</span>
+                </button>
+
+                <button data-tab="resources" class="nav-item flex items-center w-full gap-3 px-4 py-3 text-sm font-semibold rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800/50 transition-all">
+                    <i class="fa-solid fa-lightbulb text-lg"></i>
+                    <span>50+ Nguồn Kiếm Tiền</span>
+                </button>
+
+                <button data-tab="tracker" class="nav-item flex items-center w-full gap-3 px-4 py-3 text-sm font-semibold rounded-xl text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-gray-200 dark:hover:bg-gray-800/50 transition-all">
+                    <i class="fa-solid fa-bullseye text-lg"></i>
+                    <span>Mục Tiêu & Nhật Ký</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-gray-200 dark:border-darkBorder">
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/40">
+                    <img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=Quyen" alt="Avatar" class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-gray-700">
+                    <div class="overflow-hidden">
+                        <p class="text-sm font-bold truncate">Quyền User</p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 truncate">Hạng: Chiến Binh Kiếm Tiền</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col h-screen overflow-hidden">
+            <!-- Header -->
+            <header class="flex items-center justify-between h-16 px-6 bg-white border-b border-gray-200 dark:bg-darkCard dark:border-darkBorder">
+                <!-- Left: Sidebar Toggle -->
+                <div class="flex items-center gap-4">
+                    <button id="open-sidebar-btn" class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 md:hidden">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                    <div class="hidden md:flex items-center gap-2">
+                        <span class="px-2 py-1 text-xs font-bold bg-primary-100 text-primary-700 dark:bg-primary-500/10 dark:text-primary-400 rounded-full">
+                            <i class="fa-solid fa-bolt mr-1"></i> Hôm nay là một ngày tốt để kiếm tiền!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right: Quick Stats & Themes -->
+                <div class="flex items-center gap-4">
+                    <!-- Quick Money Log Button -->
+                    <button onclick="openLogIncomeModal()" class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-500 hover:bg-primary-600 text-white text-sm font-bold rounded-xl shadow-md shadow-primary-500/10 transition-all">
+                        <i class="fa-solid fa-plus text-xs"></i> Ghi Thu Nhập
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 text-gray-500 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-400">
+                        <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-lg hidden"></i>
+                        <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-lg"></i>
+                    </button>
+
+                    <!-- Profile Quick Notification -->
+                    <div class="relative">
+                        <button class="p-2 text-gray-500 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 dark:text-gray-400">
+                            <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full"></span>
+                            <i class="fa-solid fa-bell text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Tab Content -->
+            <div class="flex-1 overflow-y-auto p-6">
+                
+                <!-- ================= TAB: DASHBOARD ================= -->
+                <section id="dashboard" class="tab-content active space-y-6">
+                    <!-- Welcome & Goal Card -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-gradient-to-r from-primary-500 to-secondary-500 p-6 rounded-2xl text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute right-0 bottom-0 opacity-10 transform translate-x-10 translate-y-10 scale-150">
+                                <i class="fa-solid fa-coins text-9xl"></i>
+                            </div>
+                            <div class="space-y-2 z-10">
+                                <h2 class="text-2xl font-black">Chào mừng trở lại, Quyền! 👋</h2>
+                                <p class="text-primary-50 font-medium text-sm max-w-lg">Bắt đầu ngày hôm nay bằng cách kiểm tra các công việc freelance chất lượng cao hoặc chia sẻ link Affiliate để tăng thu nhập thụ động nhé!</p>
+                            </div>
+                            <div class="mt-6 flex flex-wrap gap-4 items-center justify-between z-10 border-t border-white/20 pt-4">
+                                <div>
+                                    <p class="text-xs text-primary-100 font-semibold uppercase tracking-wider">Mục tiêu tháng này</p>
+                                    <p id="dashboard-monthly-goal" class="text-2xl font-black">15,000,000 đ</p>
+                                </div>
+                                <div class="w-full sm:w-1/2">
+                                    <div class="flex justify-between text-xs font-semibold mb-1">
+                                        <span id="dashboard-goal-percent">Tiến độ: 0%</span>
+                                        <span id="dashboard-goal-current">0đ / 15Mđ</span>
+                                    </div>
+                                    <div class="w-full bg-white/20 rounded-full h-2">
+                                        <div id="dashboard-goal-progress" class="bg-white h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Stat Widgets -->
+                        <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl flex flex-col justify-between shadow-sm">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-gray-500 dark:text-gray-400 text-sm font-bold uppercase tracking-wider">Tổng Thu Nhập Tích Lũy</h3>
+                                    <p id="dashboard-total-earned" class="text-3xl font-black mt-2 text-primary-600 dark:text-primary-500">0 đ</p>
+                                </div>
+                                <div class="p-3 bg-primary-500/10 text-primary-500 rounded-xl">
+                                    <i class="fa-solid fa-hand-holding-dollar text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="border-t border-gray-100 dark:border-darkBorder pt-4 mt-4 flex items-center justify-between text-xs font-semibold text-gray-500 dark:text-gray-400">
+                                <span>Tháng này: <b id="dashboard-month-earned" class="text-gray-800 dark:text-white">0đ</b></span>
+                                <span>Hôm nay: <b id="dashboard-today-earned" class="text-gray-800 dark:text-white">0đ</b></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Charts and Live Tasks -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Chart -->
+                        <div class="lg:col-span-2 bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-base font-bold">Biểu Đồ Thu Nhập Tuần Này</h3>
+                                <div class="text-xs text-gray-500">Cập nhật tự động</div>
+                            </div>
+                            <div class="h-64 flex items-center justify-center">
+                                <canvas id="earningChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Recommended Actions / Tasks -->
+                        <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm flex flex-col">
+                            <h3 class="text-base font-bold mb-4">Việc Cần Làm Hôm Nay ⚡</h3>
+                            <div class="flex-1 space-y-3" id="dashboard-todo-list">
+                                <!-- Dynamic Daily Tasks -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Resources & Quick Links -->
+                    <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-bold">Các Phương Pháp Kiếm Tiền Hàng Đầu 🚀</h3>
+                            <button onclick="switchTab('resources')" class="text-xs font-bold text-primary-500 hover:underline">Xem tất cả 50+ nguồn <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="top-methods-grid">
+                            <!-- Dynamic top methods -->
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ================= TAB: FREELANCE ================= -->
+                <section id="freelance" class="tab-content space-y-6">
+                    <!-- Title & Search Header -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm">
+                        <div>
+                            <h2 class="text-xl font-bold flex items-center gap-2 text-primary-600 dark:text-primary-500">
+                                <i class="fa-solid fa-briefcase"></i> Sàn Việc Làm Freelance Hot
+                            </h2>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Tổng hợp và mô phỏng các việc làm mới nhất từ Upwork, Fiverr, vLance, Freelancer.com</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                            <div class="relative flex-1 md:w-64">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="job-search-input" placeholder="Tìm từ khóa (IT, dịch thuật, design...)" class="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                            </div>
+                            <button onclick="refreshJobsList()" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm font-semibold rounded-xl transition-all">
+                                <i class="fa-solid fa-arrows-rotate"></i> Làm mới
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category Quick Filters -->
+                    <div class="flex flex-wrap gap-2" id="job-filters">
+                        <button data-category="all" class="filter-btn px-4 py-2 text-sm font-semibold rounded-xl bg-primary-500 text-white shadow-sm transition-all">Tất Cả</button>
+                        <button data-category="it" class="filter-btn px-4 py-2 text-sm font-semibold rounded-xl bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-darkCard dark:text-gray-400 dark:border-darkBorder dark:hover:bg-gray-800 transition-all">Lập trình & IT</button>
+                        <button data-category="translation" class="filter-btn px-4 py-2 text-sm font-semibold rounded-xl bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-darkCard dark:text-gray-400 dark:border-darkBorder dark:hover:bg-gray-800 transition-all">Dịch thuật & Viết lách</button>
+                        <button data-category="design" class="filter-btn px-4 py-2 text-sm font-semibold rounded-xl bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-darkCard dark:text-gray-400 dark:border-darkBorder dark:hover:bg-gray-800 transition-all">Thiết kế đồ họa</button>
+                        <button data-category="entry" class="filter-btn px-4 py-2 text-sm font-semibold rounded-xl bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-darkCard dark:text-gray-400 dark:border-darkBorder dark:hover:bg-gray-800 transition-all">Việc Đơn Giản (Data Entry)</button>
+                    </div>
+
+                    <!-- Job Listings Grid -->
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                        <!-- Main Job List (Left) -->
+                        <div class="xl:col-span-2 space-y-4" id="job-list-container">
+                            <!-- Dynamic Jobs loaded here -->
+                        </div>
+
+                        <!-- Saved Jobs & Tips (Right) -->
+                        <div class="space-y-6">
+                            <!-- Quick Apply Statistics -->
+                            <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm">
+                                <h3 class="font-bold text-base mb-4">Thống Kê Ứng Tuyển</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="p-4 bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 rounded-xl text-center">
+                                        <p class="text-2xl font-black" id="stats-jobs-applied">0</p>
+                                        <p class="text-xs font-semibold mt-1">Đã Nộp Đơn</p>
+                                    </div>
+                                    <div class="p-4 bg-green-50 dark:bg-green-950/20 text-green-600 dark:text-green-400 rounded-xl text-center">
+                                        <p class="text-2xl font-black" id="stats-jobs-accepted">0</p>
+                                        <p class="text-xs font-semibold mt-1">Được Nhận (Mock)</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Secret Pro-tips for Freelancing -->
+                            <div class="bg-gradient-to-br from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/5 dark:to-purple-500/5 border border-indigo-100 dark:border-indigo-950/50 p-6 rounded-2xl shadow-sm space-y-3">
+                                <h3 class="font-bold text-base text-indigo-700 dark:text-indigo-400 flex items-center gap-2">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Mẹo Kiếm Khách VIP
+                                </h3>
+                                <ul class="text-xs space-y-2.5 text-gray-600 dark:text-gray-300">
+                                    <li class="flex gap-2">
+                                        <i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i>
+                                        <span><b>Tạo Portfolio Đỉnh:</b> Luôn đưa ra 3 dự án đẹp nhất của bạn thay vì viết CV dài dòng.</span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i>
+                                        <span><b>Phản Hồi Siêu Tốc:</b> 80% khách hàng thuê người nhắn tin phản hồi đầu tiên.</span>
+                                    </li>
+                                    <li class="flex gap-2">
+                                        <i class="fa-solid fa-circle-check text-green-500 mt-0.5"></i>
+                                        <span><b>Viết Proposal Chạm Đúng Điểm Đau:</b> Chỉ rõ bạn sẽ giải quyết vấn đề của khách hàng như thế nào ngay trong câu đầu tiên.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ================= TAB: AFFILIATE ================= -->
+                <section id="affiliate" class="tab-content space-y-6">
+                    <!-- Title Header -->
+                    <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm">
+                        <h2 class="text-xl font-bold flex items-center gap-2 text-primary-600 dark:text-primary-500">
+                            <i class="fa-solid fa-share-nodes"></i> Trình Quản Lý Tiếp Thị Liên Kết (Affiliate)
+                        </h2>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Tạo, rút gọn và quản lý các link bán hàng tiếp thị (Shopee, Lazada, Amazon, v.v.). Theo dõi hiệu quả Click & Đơn hàng của từng link chia sẻ.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Create Link Generator Panel (Left) -->
+                        <div class="lg:col-span-1 bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm h-fit space-y-4">
+                            <h3 class="font-bold text-base border-b border-gray-100 dark:border-darkBorder pb-3">Tạo Link Tiếp Thị Mới</h3>
+                            
+                            <form id="affiliate-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Tên Sản Phẩm / Chiến Dịch</label>
+                                    <input type="text" id="aff-product-name" required placeholder="Ví dụ: Tai nghe Gaming Baseus" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Link Gốc Sản Phẩm (Shopee, Lazada...)</label>
+                                    <input type="url" id="aff-original-url" required placeholder="https://shopee.vn/product/..." class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Kênh Chia Sẻ</label>
+                                        <select id="aff-platform" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                                            <option value="Tiktok">Tiktok Bio</option>
+                                            <option value="Facebook">Facebook Group</option>
+                                            <option value="Youtube">Youtube Video</option>
+                                            <option value="Blog">Website / Blog</option>
+                                            <option value="Telegram">Telegram Channel</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Hoa Hồng Ước Tính (%)</label>
+                                        <input type="number" id="aff-commission" required min="1" max="50" placeholder="10" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full py-2.5 bg-primary-500 hover:bg-primary-600 text-white font-bold rounded-xl transition-all shadow-md shadow-primary-500/10 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-circle-plus"></i> Rút Gọn & Tạo Link
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Active Campaign Tracker (Right) -->
+                        <div class="lg:col-span-2 bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm flex flex-col">
+                            <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-gray-100 dark:border-darkBorder pb-4 mb-4">
+                                <h3 class="font-bold text-base">Danh Sách Link Tiếp Thị Của Bạn</h3>
+                                <div class="text-xs text-gray-500 dark:text-gray-400">
+                                    Mẹo: Click vào nút <i class="fa-solid fa-chart-line text-primary-500"></i> để giả lập lượt Click/Đơn hàng nhằm kiểm tra hệ thống.
+                                </div>
+                            </div>
+
+                            <!-- List -->
+                            <div class="flex-1 overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="text-xs font-bold text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-darkBorder">
+                                            <th class="pb-3 pr-2">Tên sản phẩm</th>
+                                            <th class="pb-3 px-2">Kênh</th>
+                                            <th class="pb-3 px-2">Link rút gọn</th>
+                                            <th class="pb-3 px-2 text-center">Clicks</th>
+                                            <th class="pb-3 px-2 text-center">Đơn hàng</th>
+                                            <th class="pb-3 px-2 text-right">Hoa hồng tạm tính</th>
+                                            <th class="pb-3 pl-2 text-right">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="affiliate-list-container" class="divide-y divide-gray-100 dark:divide-darkBorder text-sm">
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                                <div id="affiliate-empty-state" class="py-12 text-center text-gray-400 dark:text-gray-500 hidden">
+                                    <i class="fa-solid fa-link-slash text-4xl mb-3 block"></i>
+                                    Chưa có link nào được tạo. Hãy tạo link đầu tiên ở bên trái!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ================= TAB: RESOURCES ================= -->
+                <section id="resources" class="tab-content space-y-6">
+                    <!-- Title Grid -->
+                    <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div>
+                                <h2 class="text-xl font-bold flex items-center gap-2 text-primary-600 dark:text-primary-500">
+                                    <i class="fa-solid fa-lightbulb"></i> Kho Cẩm Nang & 50+ Nguồn Kiếm Tiền Online Uy Tín
+                                </h2>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Được tổng hợp từ kinh nghiệm của các MMO Expert hàng đầu, chia theo từng danh mục rõ ràng.</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button data-filter="all" class="res-filter-btn px-3.5 py-1.5 text-xs font-bold rounded-xl bg-primary-500 text-white transition-all shadow-sm">Tất cả</button>
+                                <button data-filter="passive" class="res-filter-btn px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-darkCard dark:text-gray-400 dark:border-darkBorder dark:hover:bg-gray-800 transition-all">Thụ Động (Affiliate/Ads)</button>
+                                <button data-filter="active" class="res-filter-btn px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-darkCard dark:text-gray-400 dark:border-darkBorder dark:hover:bg-gray-800 transition-all">Chủ Động (Freelance/Job)</button>
+                                <button data-filter="no-capital" class="res-filter-btn px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 dark:bg-darkCard dark:text-gray-400 dark:border-darkBorder dark:hover:bg-gray-800 transition-all">0đ Vốn</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resources Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="resources-grid-container">
+                        <!-- Dynamic resources -->
+                    </div>
+                </section>
+
+
+                <!-- ================= TAB: GOAL TRACKER ================= -->
+                <section id="tracker" class="tab-content space-y-6">
+                    <!-- Head Settings -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Goal Setup Widget (Left) -->
+                        <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm h-fit space-y-4">
+                            <h3 class="font-bold text-base border-b border-gray-100 dark:border-darkBorder pb-3">Cài Đặt Mục Tiêu Tài Chính</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Mục Tiêu Tháng Này (VNĐ)</label>
+                                    <div class="relative">
+                                        <input type="number" id="setting-monthly-goal" min="100000" placeholder="15000000" class="w-full pl-4 pr-12 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm font-bold">
+                                        <span class="absolute right-4 top-1/2 transform -translate-y-1/2 text-xs font-bold text-gray-400">đ</span>
+                                    </div>
+                                </div>
+                                <button onclick="saveMonthlyGoalSetting()" class="w-full py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm font-bold rounded-xl transition-all shadow-md shadow-primary-500/10">
+                                    Cập Nhật Mục Tiêu
+                                </button>
+                            </div>
+
+                            <div class="p-4 bg-yellow-50 dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-900/50 rounded-xl text-xs space-y-1 text-yellow-800 dark:text-yellow-400">
+                                <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Quy tắc mục tiêu thông minh (S.M.A.R.T):</p>
+                                <p>Đừng đặt mục tiêu quá cao ngay từ đầu. Hãy bắt đầu từ 2,000,000đ - 5,000,000đ ở tháng đầu tiên khi bắt đầu làm MMO/Freelance.</p>
+                            </div>
+                        </div>
+
+                        <!-- Manual Income Log Form (Center/Right) -->
+                        <div class="lg:col-span-2 bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm flex flex-col">
+                            <h3 class="font-bold text-base border-b border-gray-100 dark:border-darkBorder pb-3 mb-4">Ghi Nhận Nhật Ký Thu Nhập Thực Tế</h3>
+                            
+                            <form id="log-income-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="md:col-span-2">
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Mô Tả Thu Nhập / Tên Dự Án</label>
+                                    <input type="text" id="log-title" required placeholder="Ví dụ: Khách thanh toán thiết kế Logo, Rút tiền Shopee Affiliate" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Số Tiền Thu Nhập (VNĐ)</label>
+                                    <input type="number" id="log-amount" required min="1000" placeholder="1,500,000" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Nguồn Thu Nhập</label>
+                                    <select id="log-source" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                                        <option value="Freelance">Freelance Job</option>
+                                        <option value="Affiliate">Affiliate Commission</option>
+                                        <option value="Youtube/Blog">AdSense (Blog/Youtube)</option>
+                                        <option value="Orther">Nguồn khác</option>
+                                    </select>
+                                </div>
+                                <div class="md:col-span-2 flex justify-end gap-3 pt-2">
+                                    <button type="reset" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm font-bold rounded-xl transition-all">Làm mới</button>
+                                    <button type="submit" class="px-6 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm font-bold rounded-xl transition-all shadow-md shadow-primary-500/10">Lưu Thu Nhập</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Income Log History Table -->
+                    <div class="bg-white dark:bg-darkCard dark:border-darkBorder border border-gray-200 p-6 rounded-2xl shadow-sm">
+                        <div class="flex justify-between items-center border-b border-gray-100 dark:border-darkBorder pb-4 mb-4">
+                            <h3 class="font-bold text-base">Lịch Sử Thu Nhập</h3>
+                            <button onclick="clearAllIncomeHistory()" class="text-xs font-bold text-red-500 hover:underline">Xóa tất cả lịch sử</button>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-xs font-bold text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-darkBorder">
+                                        <th class="pb-3 pr-2">Ngày ghi nhận</th>
+                                        <th class="pb-3 px-2">Mô tả/Dự án</th>
+                                        <th class="pb-3 px-2">Nguồn</th>
+                                        <th class="pb-3 pl-2 text-right">Số tiền</th>
+                                        <th class="pb-3 pl-2 text-right">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="income-history-list" class="divide-y divide-gray-100 dark:divide-darkBorder text-sm">
+                                    <!-- Dynamic list of logged income -->
+                                </tbody>
+                            </table>
+                            <div id="income-empty-state" class="py-12 text-center text-gray-400 dark:text-gray-500 hidden">
+                                <i class="fa-solid fa-folder-open text-4xl mb-3 block"></i>
+                                Chưa có giao dịch nào được ghi nhận. Hãy ghi nhận thu nhập đầu tiên!
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Quick Log Income Modal (Floating) -->
+    <div id="log-income-modal" class="fixed inset-0 z-[100] items-center justify-center bg-black/50 backdrop-blur-sm hidden transition-opacity duration-300">
+        <div class="bg-white dark:bg-darkCard border border-gray-200 dark:border-darkBorder w-full max-w-md p-6 rounded-2xl shadow-2xl relative transform transition-all duration-300 scale-95">
+            <button onclick="closeLogIncomeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-sack-dollar text-primary-500"></i> Ghi Nhận Thu Nhập</h3>
+            <form id="modal-log-income-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Mô Tả / Tên Dự Án</label>
+                    <input type="text" id="modal-log-title" required placeholder="Ví dụ: Thù lao dịch bài viết 500 từ" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Số Tiền (VNĐ)</label>
+                        <input type="number" id="modal-log-amount" required min="1000" placeholder="500000" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1">Nguồn Thu Nhập</label>
+                        <select id="modal-log-source" class="w-full px-4 py-2 border border-gray-200 dark:border-darkBorder dark:bg-gray-800 rounded-xl focus:ring-2 focus:ring-primary-500 focus:outline-none text-sm">
+                            <option value="Freelance">Freelance Job</option>
+                            <option value="Affiliate">Affiliate Commission</option>
+                            <option value="Youtube/Blog">AdSense (Blog/Youtube)</option>
+                            <option value="Orther">Nguồn khác</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeLogIncomeModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 text-sm font-bold rounded-xl transition-all">Hủy bỏ</button>
+                    <button type="submit" class="px-6 py-2 bg-primary-500 hover:bg-primary-600 text-white text-sm font-bold rounded-xl transition-all shadow-md shadow-primary-500/10">Lưu lại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script connection -->
+    <script src="app.js"></script>
+</body>
+</html>

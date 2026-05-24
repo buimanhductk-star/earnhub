@@ -1,0 +1,29 @@
+/* Custom Styles for Freelance & Affiliate Hub */
+
+/* Smooth fade transitions */
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+/* Glassmorphism accents in dark mode */
+.dark .dark-glass {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Glowing card effect on hover */
+.hover-glow:hover {
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.15), 0 8px 10px -6px rgba(16, 185, 129, 0.15);
+}
+
+/* Custom button states */
+.btn-primary-gradient {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.btn-primary-gradient:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
